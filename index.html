@@ -26,7 +26,7 @@
 </style>
 </head>
 <body>
-<div id="msg">for you Racha ♡</div>
+<div id="msg">For you Racha ♡</div>
 <div id="hint"></div>
 <canvas id="gl"></canvas>
 <script>
@@ -44,7 +44,7 @@ if (!gl) {
 }
 
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
-const DENS = IS_TOUCH ? 0.8 : 1.0;               // un peu moins de points sur téléphone
+const DENS = IS_TOUCH ? 0.72 : 1.0;               // un peu moins de points sur téléphone
 const N = x => Math.max(1, Math.round(x * DENS));
 
 let _s = 20261205;
@@ -199,6 +199,12 @@ const PAL = {
     rim: [1.00, 0.78, 0.92], back: [0.86, 0.52, 0.74],
     lip: [0.66, 0.03, 0.34], lipDeep: [0.40, 0.00, 0.20], lipRim: [0.98, 0.42, 0.68], lobe: [1.00, 0.88, 0.66],
     callus: [1.00, 0.76, 0.16], callusDot: [0.80, 0.10, 0.10], column: [0.98, 0.86, 0.92], budTip: [0.88, 0.42, 0.70]
+  },
+  yellow: {  // jaune doré, cœur veiné de roux, labelle orangé
+    base: [1.00, 0.86, 0.22], mid: [1.00, 0.78, 0.16], heart: [0.92, 0.50, 0.10], vein: [0.80, 0.34, 0.08],
+    rim: [1.00, 0.96, 0.62], back: [0.86, 0.80, 0.40],
+    lip: [0.96, 0.40, 0.10], lipDeep: [0.70, 0.14, 0.06], lipRim: [1.00, 0.70, 0.36], lobe: [1.00, 0.94, 0.70],
+    callus: [1.00, 0.90, 0.30], callusDot: [0.80, 0.16, 0.08], column: [1.00, 0.96, 0.82], budTip: [0.92, 0.82, 0.30]
   }
 };
 
@@ -454,6 +460,12 @@ function buildScene() {
     PAL.magenta, 4, 3, 0.46, 0.42, 0.88,
     [0.22, 0.18, 0.14], [0.48, 0.40, 0.30]
   );
+  // Troisième hampe, jaune, qui monte au centre et s'arque en haut à gauche
+  addSpike(
+    [[0.00, -1.95, -0.10], [0.05, -0.40, -0.18], [-0.10, 1.45, -0.15], [-0.75, 1.30, -0.05]],
+    PAL.yellow, 4, 3, 0.46, 0.45, 0.86,
+    [0.18, 0.30, 0.12], [0.44, 0.56, 0.26]
+  );
 
   // Grandes feuilles charnues à la base
   addOrchidLeaf([0.06, -1.98, 0.02], 0.25, 1.25, 0.55);
@@ -472,7 +484,7 @@ function buildScene() {
   ];
   for (const r of roots) addTube(bez2(...r), 0.024, 1300, [0.40, 0.46, 0.40], [0.80, 0.86, 0.78], 0.35);
 
-  addConnections(5200, [1.0, 0.92, 0.97]);
+  addConnections(5400, [1.0, 0.94, 0.94]);
 }
 buildScene();
 
@@ -500,7 +512,7 @@ void main() {
   vec3 p = aPos;
 
   float radial = length(p.xz);
-  float heightNorm = clamp((p.y + 2.7) / 3.9, 0.0, 1.0);
+  float heightNorm = clamp((p.y + 2.7) / 4.2, 0.0, 1.0);
   float stagger = clamp(heightNorm * 0.40 + radial * 0.14 + s * 0.14, 0.0, 0.68);
   float b = clamp((uBloom - stagger) / max(0.001, 1.0 - stagger), 0.0, 1.0);
   float inv = 1.0 - b;
@@ -662,7 +674,7 @@ setTimeout(() => { hintEl.style.opacity = 0; }, 9500);
 // ============================================================================
 // 7. BOUCLE D'ANIMATION
 // ============================================================================
-const CAM = { W: 6.5, Y: 0.80, spanY: 2.1, spanX: 1.6 };
+const CAM = { W: 6.5, Y: 0.64, spanY: 2.3, spanX: 1.6 };
 
 function frameLoop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
